@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Systech Labs — Tecnologia, Automação e IA</title>
+  <meta name="description" content="Automação, integrações e IA aplicada para reduzir custos e aumentar conversão." />
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#0a0a0a;
+      --muted:#6b7280;
+      --border:#e5e7eb;
+      --soft:#f4f4f5;
+      --card:#ffffff;
+      --brand:#0a0a0a;
+      --shadow: 0 10px 30px rgba(0,0,0,.06);
+      --shadow2: 0 8px 24px rgba(0,0,0,.06);
+      --max: 1120px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max); margin:0 auto; padding:0 16px;}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 16px; border-radius:16px; border:1px solid var(--border);
+      background:#fff; color:var(--text); cursor:pointer; font-weight:600;
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-1px); box-shadow: var(--shadow2);}
+    .btn.primary{background:var(--brand); color:#fff; border-color:var(--brand);}
+    .btn.primary:hover{background:#111}
+    .btn.ghost{background:transparent}
+    .pill{
+      display:inline-flex; align-items:center; gap:10px;
+      border:1px solid var(--border); background:#fff;
+      padding:6px 10px; border-radius:999px; font-size:12px; color:var(--muted);
+    }
+    .dot{width:8px;height:8px;border-radius:999px;background:var(--brand)}
+    header{
+      position:sticky; top:0; z-index:50;
+      background:rgba(255,255,255,.82);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--border);
+    }
+    .topbar{display:flex; align-items:center; justify-content:space-between; padding:12px 0;}
+    .brand{display:flex; align-items:center; gap:10px;}
+    .logo{
+      width:38px; height:38px; border-radius:14px;
+      background:var(--brand); color:#fff; display:grid; place-items:center;
+      font-weight:800;
+    }
+    .brand small{display:block; color:var(--muted); font-size:12px; margin-top:2px}
+    nav{display:none; gap:18px; font-size:14px; color:var(--muted)}
+    nav a:hover{color:var(--text)}
+    .actions{display:flex; gap:10px; align-items:center}
+    .menu-btn{display:inline-flex}
+    @media (min-width: 860px){
+      nav{display:flex}
+      .menu-btn{display:none}
+    }
+
+    /* Background accents */
+    .accents{position:fixed; inset:0; pointer-events:none; z-index:-1; overflow:hidden;}
+    .blob{
+      position:absolute; width:320px; height:320px; border-radius:999px;
+      background:#f3f4f6; filter:blur(50px);
+    }
+    .blob.a{top:-120px; right:-120px}
+    .blob.b{top:30%; left:-140px}
+
+    /* Hero */
+    .hero{padding:56px 0 64px}
+    .grid2{display:grid; gap:26px; align-items:center}
+    @media(min-width: 900px){ .grid2{grid-template-columns: 1.08fr .92fr; gap:40px} }
+    h1{font-size:34px; line-height:1.12; letter-spacing:-.02em; margin:14px 0 0}
+    @media(min-width:900px){ h1{font-size:52px} }
+    .lead{color:var(--muted); font-size:16px; margin:14px 0 0}
+    @media(min-width:900px){ .lead{font-size:18px} }
+    .cta{margin-top:18px; display:flex; gap:10px; flex-wrap:wrap}
+    .checks{margin-top:18px; display:grid; grid-template-columns: 1fr 1fr; gap:10px; color:#374151; font-size:14px}
+    .check{display:flex; align-items:center; gap:8px}
+    .check i{
+      width:18px; height:18px; border-radius:999px;
+      display:grid; place-items:center; background:#111; color:#fff; font-style:normal; font-size:12px;
+    }
+
+    /* Card */
+    .card{
+      background:var(--card); border:1px solid var(--border);
+      border-radius:28px; box-shadow: var(--shadow);
+    }
+    .card .pad{padding:18px}
+    @media(min-width:900px){ .card .pad{padding:22px} }
+    .cardhead{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
+    .badge{border:1px solid var(--border); background:#fff; padding:6px 10px; border-radius:999px; font-size:12px; color:var(--muted)}
+    .kpi{margin-top:16px; display:grid; gap:10px;}
+    .kpi .row{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      border:1px solid var(--border); border-radius:18px; padding:12px; background:#fff;
+    }
+    .kpi .left{display:flex; align-items:center; gap:12px}
+    .icon{
+      width:42px; height:42px; border-radius:18px; background:var(--soft);
+      display:grid; place-items:center; font-weight:800;
+    }
+    .kpi .label{font-weight:650; font-size:14px}
+    .kpi .sub{font-size:12px; color:var(--muted)}
+    .kpi .val{font-weight:800; font-size:18px}
+    .mini-cta{
+      margin-top:14px; border-radius:22px; background:var(--brand); color:#fff; padding:14px;
+    }
+    .mini-cta .t{font-weight:800}
+    .mini-cta .s{color:rgba(255,255,255,.78); font-size:14px; margin-top:2px}
+    .mini-cta .btn{width:100%; margin-top:10px; background:#fff; color:#111; border-color:#fff}
+    .mini-cta .btn:hover{background:#f5f5f5}
+
+    /* Sections */
+    .strip{border-top:1px solid var(--border); border-bottom:1px solid var(--border); background:#fafafa}
+    .strip .inner{padding:22px 0}
+    .strip .title{font-size:12px; color:var(--muted); text-align:center}
+    .strip .chips{margin-top:12px; display:grid; gap:10px; grid-template-columns: 1fr 1fr}
+    @media(min-width:720px){ .strip .chips{grid-template-columns: repeat(4,1fr)} }
+    .chip{border:1px solid var(--border); border-radius:18px; padding:10px 12px; text-align:center; background:#fff; color:var(--muted); font-size:14px}
+
+    .section{padding:56px 0}
+    .sec-head{max-width:640px}
+    .kicker{font-size:12px; color:var(--muted); font-weight:700}
+    h2{margin:8px 0 0; font-size:28px; line-height:1.15; letter-spacing:-.02em}
+    @media(min-width:900px){ h2{font-size:34px} }
+    .sec-p{margin:10px 0 0; color:var(--muted)}
+    .cards{margin-top:22px; display:grid; gap:12px}
+    @media(min-width:900px){ .cards{grid-template-columns: repeat(3,1fr); gap:14px} }
+    .card-title{margin-top:10px; font-weight:800; font-size:16px}
+    .card-desc{margin-top:6px; color:var(--muted); font-size:14px}
+    .bullets{margin-top:12px; display:grid; gap:8px; color:#374151; font-size:14px}
+    .bullets span{display:flex; align-items:center; gap:8px}
+    .bullets span i{width:18px; height:18px; border-radius:999px; background:#111; color:#fff; display:grid; place-items:center; font-style:normal; font-size:12px}
+    .card .btn{width:100%; margin-top:14px}
+
+    .steps{margin-top:22px; display:grid; gap:12px}
+    @media(min-width:900px){ .steps{grid-template-columns: repeat(4,1fr)} }
+    .step-top{display:flex; justify-content:space-between; color:var(--muted); font-size:12px; font-weight:700}
+    .step-title{margin-top:8px; font-weight:900}
+    .step-desc{margin-top:6px; color:var(--muted); font-size:14px}
+    .banner{
+      margin-top:18px;
+      border:1px solid var(--border); background:#fff; border-radius:28px;
+      padding:16px; display:flex; flex-direction:column; gap:12px;
+    }
+    @media(min-width:900px){
+      .banner{flex-direction:row; align-items:center; justify-content:space-between; padding:18px}
+    }
+    .banner .btitle{font-weight:900}
+    .banner .bsub{color:var(--muted); font-size:14px; margin-top:4px}
+    .banner .bactions{display:flex; gap:10px; flex-wrap:wrap}
+
+    /* FAQ */
+    .faq{margin-top:22px; display:grid; gap:12px}
+    @media(min-width:900px){ .faq{grid-template-columns: 1fr 1fr} }
+    details{
+      border:1px solid var(--border); border-radius:22px; background:#fff;
+      padding:14px 14px;
+    }
+    summary{
+      cursor:pointer; font-weight:800; list-style:none;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    summary::-webkit-details-marker{display:none}
+    details p{margin:10px 0 0; color:var(--muted); font-size:14px}
+    .caret{transition: transform .14s ease}
+    details[open] .caret{transform: rotate(180deg)}
+
+    /* Contact */
+    .contact{display:grid; gap:14px; align-items:start}
+    @media(min-width:900px){ .contact{grid-template-columns: 1fr 1fr; gap:18px} }
+    .info-list{margin-top:14px; display:grid; gap:10px}
+    .info{
+      display:flex; gap:12px; align-items:center;
+      border:1px solid var(--border); background:#fff; border-radius:22px; padding:12px;
+    }
+    .info .ico{width:42px;height:42px;border-radius:18px;background:var(--soft);display:grid;place-items:center;font-weight:900}
+    .info .it{font-size:14px; font-weight:800}
+    .info .iv{font-size:14px; color:var(--muted); margin-top:2px}
+    form{display:grid; gap:10px; margin-top:12px}
+    .row2{display:grid; gap:10px}
+    @media(min-width:680px){ .row2{grid-template-columns: 1fr 1fr} }
+    input, textarea{
+      width:100%; padding:12px 12px; border-radius:16px; border:1px solid var(--border);
+      outline:none; font-size:14px; background:#fff;
+    }
+    textarea{min-height:110px; resize:vertical}
+    input:focus, textarea:focus{border-color:#bdbdbd}
+    .hint{font-size:12px; color:var(--muted)}
+    .toast{
+      position:fixed; bottom:16px; left:50%; transform:translateX(-50%);
+      background:#111; color:#fff; padding:10px 12px; border-radius:999px; font-size:13px;
+      opacity:0; pointer-events:none; transition: opacity .2s ease, transform .2s ease;
+      box-shadow: var(--shadow2);
+      max-width: calc(100% - 24px);
+      white-space: nowrap; overflow:hidden; text-overflow: ellipsis;
+      z-index: 9999;
+    }
+    .toast.show{opacity:1; transform:translateX(-50%) translateY(-4px)}
+    footer{border-top:1px solid var(--border); padding:28px 0; color:var(--muted); font-size:12px}
+    .footer-top{display:flex; flex-direction:column; gap:12px}
+    @media(min-width:900px){ .footer-top{flex-direction:row; align-items:center; justify-content:space-between} }
+    .footer-links{display:flex; flex-wrap:wrap; gap:14px; font-size:13px}
+    .footer-links a:hover{color:var(--text)}
+    .footer-bottom{margin-top:14px; padding-top:14px; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:8px}
+    @media(min-width:900px){ .footer-bottom{flex-direction:row; align-items:center; justify-content:space-between} }
+
+    /* Mobile nav */
+    .drawer{
+      position:fixed; inset:0; background:rgba(0,0,0,.45);
+      display:none; z-index:60;
+    }
+    .drawer.open{display:block}
+    .panel{
+      position:absolute; right:0; top:0; height:100%; width:min(360px, 92vw);
+      background:#fff; border-left:1px solid var(--border); padding:14px;
+      transform:translateX(12px); opacity:0;
+      transition: transform .18s ease, opacity .18s ease;
+    }
+    .drawer.open .panel{transform:translateX(0); opacity:1}
+    .panel .phead{display:flex; justify-content:space-between; align-items:center; gap:10px}
+    .panel nav{display:grid; gap:10px; margin-top:14px}
+    .panel nav a{padding:10px 10px; border:1px solid var(--border); border-radius:16px; color:#111}
+    .panel nav a:hover{background:#fafafa}
+
+    /* ===== Chat floating (sem iframe) ===== */
+    .chat-fab{
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #0a0a0a;
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0,0,0,.18);
+      display: grid;
+      place-items: center;
+      z-index: 99999;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .chat-fab:hover{ transform: translateY(-2px); box-shadow: 0 16px 34px rgba(0,0,0,.22); }
+
+    .chat-overlay{
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.45);
+      display: none;
+      z-index: 99998;
+    }
+    .chat-overlay.open{ display: block; }
+
+    .chat-modal{
+      position: fixed;
+      right: 18px;
+      bottom: 90px;
+      width: min(380px, calc(100vw - 24px));
+      height: min(560px, calc(100vh - 140px));
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 18px 60px rgba(0,0,0,.22);
+      display: flex;
+      flex-direction: column;
+      z-index: 99999;
+    }
+
+    .chat-header{
+      height: 54px;
+      padding: 0 12px;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+    }
+    .chat-title{ display:flex; align-items:center; gap:10px; }
+    .chat-dot{ width:10px; height:10px; border-radius:999px; background:#22c55e; }
+    .chat-name{ font-weight: 800; font-size: 14px; color:#111; line-height:1.1; }
+    .chat-sub{ font-size: 12px; color:#6b7280; margin-top:2px; }
+
+    .chat-close{
+      border: 1px solid #e5e7eb;
+      background: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .chat-close:hover{ background:#f9fafb; }
+
+    .chat-body{
+      flex: 1;
+      padding: 12px;
+      overflow: auto;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg{
+      max-width: 85%;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+      font-size: 14px;
+      line-height: 1.35;
+      white-space: pre-wrap;
+    }
+    .msg.me{
+      align-self: flex-end;
+      background: #0a0a0a;
+      color: #fff;
+      border-color: #0a0a0a;
+    }
+    .msg.bot{
+      align-self: flex-start;
+      background: #fff;
+      color: #111;
+    }
+
+    .chat-inputbar{
+      display: flex;
+      gap: 10px;
+      padding: 10px;
+      border-top: 1px solid #e5e7eb;
+      background: #fff;
+    }
+    .chat-inputbar input{
+      flex: 1;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+      outline: none;
+      font-size: 14px;
+    }
+    .chat-inputbar button{
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid #0a0a0a;
+      background: #0a0a0a;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    @media (max-width: 480px){
+      .chat-modal{
+        right: 12px;
+        bottom: 78px;
+        width: calc(100vw - 24px);
+        height: calc(100vh - 120px);
+      }
+      .chat-fab{ right: 12px; bottom: 12px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="accents" aria-hidden="true">
+    <div class="blob a"></div>
+    <div class="blob b"></div>
+  </div>
+
+  <!-- Mobile drawer -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="panel" role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="phead">
+        <div class="brand">
+          <div class="logo">S</div>
+          <div>
+            <div style="font-weight:900; font-size:14px">Systech Labs</div>
+            <small>Automação • Integrações • IA</small>
+          </div>
+        </div>
+        <button class="btn" id="closeDrawer" type="button">Fechar</button>
+      </div>
+      <nav>
+        <a href="#solucoes" data-close>Soluções</a>
+        <a href="#como-funciona" data-close>Como funciona</a>
+        <a href="#cases" data-close>Resultados</a>
+        <a href="#faq" data-close>FAQ</a>
+        <a href="#contato" data-close>Contato</a>
+      </nav>
+      <div style="margin-top:12px; display:grid; gap:10px">
+        <a class="btn primary" id="btnWhats1" href="#" target="_blank" rel="noopener">Agendar diagnóstico →</a>
+        <a class="btn" href="#contato" data-close>Falar com especialista</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <a class="brand" href="#">
+          <div class="logo">S</div>
+          <div>
+            <div style="font-weight:900;font-size:14px">Systech Labs</div>
+            <small>Soluções digitais e automação</small>
+          </div>
+        </a>
+
+        <nav aria-label="Navegação">
+          <a href="#solucoes">Soluções</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#cases">Resultados</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contato">Contato</a>
+        </nav>
+
+        <div class="actions">
+          <a class="btn ghost" href="#solucoes" style="display:none" id="btnSecondary">Ver soluções</a>
+          <a class="btn primary" id="btnWhatsTop" href="#" target="_blank" rel="noopener">Agendar diagnóstico <span aria-hidden="true">→</span></a>
+          <button class="btn menu-btn" id="openDrawer" type="button">Menu</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="grid2">
+          <div>
+            <div class="pill">
+              <span class="dot"></span>
+              Entrega rápida • Integrações • IA aplicada
+            </div>
+
+            <h1>Tecnologia prática para escalar vendas, operação e atendimento.</h1>
+            <p class="lead">
+              Automação, integrações e IA aplicada para reduzir custos e aumentar conversão — com entrega rápida e suporte real.
+            </p>
+
+            <div class="cta">
+              <a class="btn primary" id="btnWhatsHero" href="#" target="_blank" rel="noopener">Agendar diagnóstico <span aria-hidden="true">→</span></a>
+              <a class="btn" href="#contato">Falar com um especialista</a>
+            </div>
+
+            <div class="checks">
+              <div class="check"><i>✓</i> Mapeamento do funil</div>
+              <div class="check"><i>✓</i> Automação ponta a ponta</div>
+              <div class="check"><i>✓</i> Mensuração e dashboards</div>
+              <div class="check"><i>✓</i> Suporte e evolução</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="pad">
+              <div class="cardhead">
+                <div>
+                  <div style="font-weight:900">Painel de Impacto</div>
+                  <div style="font-size:12px;color:var(--muted);margin-top:2px">Exemplo de indicadores após implementação</div>
+                </div>
+                <div class="badge">30–60 dias</div>
+              </div>
+
+              <div class="kpi">
+                <div class="row">
+                  <div class="left">
+                    <div class="icon">⏱</div>
+                    <div>
+                      <div class="label">Tempo de atendimento</div>
+                      <div class="sub">Após automação e integração</div>
+                    </div>
+                  </div>
+                  <div class="val">-35%</div>
+                </div>
+
+                <div class="row">
+                  <div class="left">
+                    <div class="icon">⚡</div>
+                    <div>
+                      <div class="label">Conversão no WhatsApp</div>
+                      <div class="sub">Após automação e integração</div>
+                    </div>
+                  </div>
+                  <div class="val">+22%</div>
+                </div>
+
+                <div class="row">
+                  <div class="left">
+                    <div class="icon">🔁</div>
+                    <div>
+                      <div class="label">Falhas manuais</div>
+                      <div class="sub">Após automação e integração</div>
+                    </div>
+                  </div>
+                  <div class="val">-60%</div>
+                </div>
+
+                <div class="row">
+                  <div class="left">
+                    <div class="icon">☁</div>
+                    <div>
+                      <div class="label">Custo operacional</div>
+                      <div class="sub">Após automação e integração</div>
+                    </div>
+                  </div>
+                  <div class="val">-18%</div>
+                </div>
+              </div>
+
+              <div class="mini-cta">
+                <div class="t">Diagnóstico gratuito</div>
+                <div class="s">Identifique gargalos, prioridades e um plano de 30 dias.</div>
+                <a class="btn" id="btnWhatsCard" href="#" target="_blank" rel="noopener">Quero meu diagnóstico <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip">
+      <div class="container">
+        <div class="inner">
+          <div class="title">Feito para negócios que dependem de atendimento e operação diária</div>
+          <div class="chips">
+            <div class="chip">Serviços</div>
+            <div class="chip">E-commerce</div>
+            <div class="chip">Clínicas</div>
+            <div class="chip">Educação</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="solucoes">
+      <div class="container">
+        <div class="sec-head">
+          <div class="kicker">Soluções</div>
+          <h2>Tudo que você precisa para automatizar e crescer</h2>
+          <p class="sec-p">
+            Projetos com foco em resultado: menos retrabalho, mais previsibilidade, atendimento mais rápido e vendas mais consistentes.
+          </p>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <div class="pad">
+              <div class="icon" style="width:46px;height:46px;border-radius:20px">⚡</div>
+              <div class="card-title">Automação de atendimento</div>
+              <div class="card-desc">WhatsApp + CRM + IA: triagem, qualificação, follow-up e escalonamento para humano.</div>
+              <div class="bullets">
+                <span><i>✓</i> Fila e SLA</span>
+                <span><i>✓</i> Respostas com contexto</span>
+                <span><i>✓</i> Hand-off humano</span>
+              </div>
+              <a class="btn" id="btnSol1" href="#" target="_blank" rel="noopener">Conversar sobre atendimento →</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="pad">
+              <div class="icon" style="width:46px;height:46px;border-radius:20px">☁</div>
+              <div class="card-title">Integrações e dados</div>
+              <div class="card-desc">Conecte sistemas e elimine planilhas: pagamentos, estoque, pedidos, suporte e BI.</div>
+              <div class="bullets">
+                <span><i>✓</i> APIs e Webhooks</span>
+                <span><i>✓</i> ETL leve</span>
+                <span><i>✓</i> Painéis e métricas</span>
+              </div>
+              <a class="btn" id="btnSol2" href="#" target="_blank" rel="noopener">Conversar sobre integrações →</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="pad">
+              <div class="icon" style="width:46px;height:46px;border-radius:20px">🛡</div>
+              <div class="card-title">Segurança e confiabilidade</div>
+              <div class="card-desc">Boas práticas de autenticação, auditoria e monitoramento para operação 24/7.</div>
+              <div class="bullets">
+                <span><i>✓</i> Logs e rastreio</span>
+                <span><i>✓</i> Alertas</span>
+                <span><i>✓</i> Backups</span>
+              </div>
+              <a class="btn" id="btnSol3" href="#" target="_blank" rel="noopener">Conversar sobre segurança →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section strip" id="como-funciona">
+      <div class="container">
+        <div class="sec-head">
+          <div class="kicker">Como funciona</div>
+          <h2>Um processo simples para entregar rápido e com qualidade</h2>
+          <p class="sec-p">Você acompanha tudo por etapas, com metas claras e validações antes de avançar.</p>
+        </div>
+
+        <div class="steps">
+          <div class="card"><div class="pad">
+            <div class="step-top"><span>ETAPA</span><span>01</span></div>
+            <div class="step-title">Diagnóstico</div>
+            <div class="step-desc">Mapeamos funil, operação e ferramentas atuais. Priorizamos o que dá resultado primeiro.</div>
+          </div></div>
+          <div class="card"><div class="pad">
+            <div class="step-top"><span>ETAPA</span><span>02</span></div>
+            <div class="step-title">Plano de 30 dias</div>
+            <div class="step-desc">Definimos entregas semanais, métricas e responsáveis. Tudo com escopo fechado.</div>
+          </div></div>
+          <div class="card"><div class="pad">
+            <div class="step-top"><span>ETAPA</span><span>03</span></div>
+            <div class="step-title">Implementação</div>
+            <div class="step-desc">Integrações, automações e IA aplicada. Testes, validação e documentação.</div>
+          </div></div>
+          <div class="card"><div class="pad">
+            <div class="step-top"><span>ETAPA</span><span>04</span></div>
+            <div class="step-title">Otimização</div>
+            <div class="step-desc">Acompanhamento por métricas, ajustes finos e evolução contínua do sistema.</div>
+          </div></div>
+        </div>
+
+        <div class="banner">
+          <div>
+            <div class="btitle">Quer acelerar a operação ainda esta semana?</div>
+            <div class="bsub">Agende um diagnóstico e receba um plano claro de implementação.</div>
+          </div>
+          <div class="bactions">
+            <a class="btn primary" id="btnWhatsHow" href="#" target="_blank" rel="noopener">Agendar diagnóstico →</a>
+            <a class="btn" href="#contato">Receber proposta</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cases">
+      <div class="container">
+        <div class="sec-head">
+          <div class="kicker">Resultados</div>
+          <h2>Resultados típicos que buscamos em cada projeto</h2>
+          <p class="sec-p">
+            Indicadores variam por setor e maturidade, mas o foco é sempre o mesmo: velocidade, conversão e previsibilidade.
+          </p>
+        </div>
+
+        <div class="cards">
+          <div class="card"><div class="pad">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <div style="font-weight:900">Atendimento</div><div class="badge">benchmark</div>
+            </div>
+            <div class="bullets" style="margin-top:14px">
+              <span><i>✓</i> Reduzir tempo de resposta e aumentar taxa de resolução</span>
+              <span><i>✓</i> Organizar fila por prioridade (SLA) e encaminhar para humano</span>
+              <span><i>✓</i> Retomar conversas com follow-up automatizado</span>
+            </div>
+            <a class="btn" id="btnRes1" href="#" target="_blank" rel="noopener">Ver plano para atendimento →</a>
+          </div></div>
+
+          <div class="card"><div class="pad">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <div style="font-weight:900">Vendas</div><div class="badge">benchmark</div>
+            </div>
+            <div class="bullets" style="margin-top:14px">
+              <span><i>✓</i> Qualificação automática e roteamento de leads</span>
+              <span><i>✓</i> Recuperação e reativação com sequência inteligente</span>
+              <span><i>✓</i> Dashboard com funil e ROI por canal</span>
+            </div>
+            <a class="btn" id="btnRes2" href="#" target="_blank" rel="noopener">Ver plano para vendas →</a>
+          </div></div>
+
+          <div class="card"><div class="pad">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <div style="font-weight:900">Operação</div><div class="badge">benchmark</div>
+            </div>
+            <div class="bullets" style="margin-top:14px">
+              <span><i>✓</i> Eliminar retrabalho (integração entre sistemas)</span>
+              <span><i>✓</i> Monitoramento e alertas para falhas críticas</span>
+              <span><i>✓</i> Padronização de processos e documentação</span>
+            </div>
+            <a class="btn" id="btnRes3" href="#" target="_blank" rel="noopener">Ver plano para operação →</a>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section strip" id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <div class="kicker">FAQ</div>
+          <h2>Dúvidas comuns</h2>
+          <p class="sec-p">Transparência total sobre prazos, custo e como entregamos.</p>
+        </div>
+
+        <div class="faq">
+          <details><summary>Em quanto tempo eu vejo resultados? <span class="caret">▾</span></summary>
+            <p>Normalmente em 30–60 dias, dependendo do cenário atual. Entregamos por etapas para gerar ganho rápido enquanto evoluímos o sistema.</p>
+          </details>
+          <details><summary>Vocês trabalham com quais ferramentas? <span class="caret">▾</span></summary>
+            <p>Integramos o que você já usa (CRM, gateways, e-commerce, suporte) e propomos melhorias quando fizer sentido. Sempre com documentação e handover.</p>
+          </details>
+          <details><summary>Como é a segurança e privacidade dos dados? <span class="caret">▾</span></summary>
+            <p>Aplicamos boas práticas de autenticação, logs e segregação de acessos. Também orientamos sobre políticas internas e conformidade quando necessário.</p>
+          </details>
+          <details><summary>Vocês fazem suporte contínuo? <span class="caret">▾</span></summary>
+            <p>Sim. Após a entrega, oferecemos suporte e evolução com SLA, mantendo o sistema estável e atualizado conforme o negócio cresce.</p>
+          </details>
+          <details><summary>Qual é o investimento? <span class="caret">▾</span></summary>
+            <p>Depende do escopo e das integrações. Após o diagnóstico, enviamos proposta com etapas, entregas e metas.</p>
+          </details>
+          <details><summary>Posso começar pequeno? <span class="caret">▾</span></summary>
+            <p>Sim. Começamos com um MVP (primeiras integrações + fluxo crítico) e escalamos conforme os resultados aparecem.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contato">
+      <div class="container">
+        <div class="contact">
+          <div>
+            <div class="kicker">Contato</div>
+            <h2>Vamos montar seu plano de automação</h2>
+            <p class="sec-p">Envie uma mensagem com seu cenário atual. Se preferir, clique no WhatsApp para atendimento imediato.</p>
+
+            <div class="info-list">
+              <div class="info"><div class="ico">✉</div><div><div class="it">Email</div><div class="iv" id="emailText">contato@systechlabs.com</div></div></div>
+              <div class="info"><div class="ico">☎</div><div><div class="it">Telefone</div><div class="iv" id="phoneText">+55 (00) 00000-0000</div></div></div>
+              <div class="info"><div class="ico">📍</div><div><div class="it">Atendimento</div><div class="iv" id="locText">Brasil (remoto e presencial sob demanda)</div></div></div>
+            </div>
+
+            <div class="cta" style="margin-top:14px">
+              <a class="btn primary" id="btnWhatsContact" href="#" target="_blank" rel="noopener">Chamar no WhatsApp →</a>
+              <a class="btn" id="btnMailDirect" href="#" target="_blank" rel="noopener">Enviar por email</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="pad">
+              <div style="font-weight:900">Formulário rápido</div>
+              <div style="margin-top:4px;font-size:14px;color:var(--muted)">
+                Preencha e clique em “Gerar mensagem”. Abriremos seu email já com tudo pronto.
+              </div>
+
+              <form id="contactForm">
+                <div class="row2">
+                  <input id="nome" type="text" placeholder="Seu nome" required />
+                  <input id="empresa" type="text" placeholder="Empresa" />
+                </div>
+
+                <div class="row2">
+                  <input id="email" type="email" placeholder="Email" required />
+                  <input id="whatsapp" type="text" placeholder="WhatsApp" />
+                </div>
+
+                <textarea id="mensagem" placeholder="Conte em 2–3 linhas o que você quer automatizar (ex: atendimento, agendamentos, CRM, pagamentos...)" required></textarea>
+
+                <button class="btn primary" type="submit">Gerar mensagem →</button>
+                <div class="hint">Dica: inclua prazo, canal principal (WhatsApp, site, Instagram) e ferramenta atual.</div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="brand">
+          <div class="logo">S</div>
+          <div>
+            <div style="font-weight:900;font-size:14px">Systech Labs</div>
+            <small>Automação • Integrações • IA aplicada</small>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <a href="#solucoes">Soluções</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#cases">Resultados</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contato">Contato</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div id="copyright"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <span>🛡 Segurança por padrão</span>
+          <span aria-hidden="true">•</span>
+          <span>🔁 Operação escalável</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Chat Floating -->
+  <button class="chat-fab" id="chatFab" aria-label="Abrir chat" title="Abrir chat">💬</button>
+
+  <div class="chat-overlay" id="chatOverlay" aria-hidden="true">
+    <div class="chat-modal" role="dialog" aria-modal="true" aria-label="Chat">
+      <div class="chat-header">
+        <div class="chat-title">
+          <div class="chat-dot"></div>
+          <div>
+            <div class="chat-name">Atendimento</div>
+            <div class="chat-sub">Online • Resposta rápida</div>
+          </div>
+        </div>
+        <button class="chat-close" id="chatClose" aria-label="Fechar chat">✕</button>
+      </div>
+
+      <div class="chat-body" id="chatBody"></div>
+
+      <div class="chat-inputbar">
+        <input id="chatInput" type="text" placeholder="Digite sua mensagem..." autocomplete="off" />
+        <button id="chatSend" type="button">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ====== CONFIGURAÇÕES RÁPIDAS ======
+    const COMPANY = {
+      name: "Systech Labs",
+      whatsappNumber: "5500000000000",
+      whatsappText: "Olá! Quero um diagnóstico gratuito de automação.",
+      email: "contato@systechlabs.com",
+      phone: "+55 (00) 00000-0000",
+      location: "Brasil (remoto e presencial sob demanda)"
+    };
+
+    // ATENÇÃO: seu webhook do n8n deve aceitar POST e responder JSON com { reply: "..." }
+    const WEBHOOK_URL = "https://evolution-n8n.nwtczg.easypanel.host/webhook/f5371940-0abb-48fe-b55b-94efaecdc89e/chat";
+
+    // ====== Helpers ======
+    const $ = (sel) => document.querySelector(sel);
+    const toastEl = $("#toast");
+    function toast(msg){
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastEl._t);
+      toastEl._t = setTimeout(()=> toastEl.classList.remove("show"), 2200);
+    }
+    function buildWhatsLink(extraText){
+      const text = encodeURIComponent(extraText || COMPANY.whatsappText);
+      return `https://wa.me/${COMPANY.whatsappNumber}?text=${text}`;
+    }
+    function buildMailto(subject, body){
+      return `mailto:${COMPANY.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    // ====== Apply config ======
+    $("#emailText").textContent = COMPANY.email;
+    $("#phoneText").textContent = COMPANY.phone;
+    $("#locText").textContent = COMPANY.location;
+    $("#copyright").textContent = `© ${new Date().getFullYear()} ${COMPANY.name}. Todos os direitos reservados.`;
+
+    const whatsButtons = [
+      "#btnWhatsTop","#btnWhatsHero","#btnWhatsCard","#btnWhatsHow","#btnWhatsContact","#btnWhats1",
+      "#btnSol1","#btnSol2","#btnSol3","#btnRes1","#btnRes2","#btnRes3"
+    ];
+    whatsButtons.forEach(id=>{
+      const el = $(id);
+      if(!el) return;
+      let text = COMPANY.whatsappText;
+      if(id === "#btnSol1") text = "Olá! Quero automatizar meu atendimento (WhatsApp/CRM/IA).";
+      if(id === "#btnSol2") text = "Olá! Quero integrar meus sistemas e organizar dados (APIs/Webhooks/BI).";
+      if(id === "#btnSol3") text = "Olá! Quero melhorar segurança, logs e monitoramento da operação.";
+      if(id === "#btnRes1") text = "Olá! Quero um plano para melhorar meu atendimento (SLA, fila, handoff humano).";
+      if(id === "#btnRes2") text = "Olá! Quero um plano para aumentar conversão e organizar o funil de vendas.";
+      if(id === "#btnRes3") text = "Olá! Quero um plano para reduzir retrabalho e integrar processos da operação.";
+      el.href = buildWhatsLink(text);
+    });
+
+    $("#btnMailDirect").href = buildMailto(
+      "Contato pelo site — Systech Labs",
+      "Olá! Quero conversar sobre automação/integrações.\n\nMe conte o melhor horário para contato."
+    );
+
+    // Mobile drawer
+    const drawer = $("#drawer");
+    $("#openDrawer").addEventListener("click", ()=> drawer.classList.add("open"));
+    $("#closeDrawer").addEventListener("click", ()=> drawer.classList.remove("open"));
+    drawer.addEventListener("click", (e)=>{ if(e.target === drawer) drawer.classList.remove("open"); });
+    drawer.querySelectorAll("[data-close]").forEach(a=> a.addEventListener("click", ()=> drawer.classList.remove("open")));
+
+    function toggleSecondary(){
+      const btn = $("#btnSecondary");
+      if(!btn) return;
+      btn.style.display = (window.innerWidth >= 860) ? "inline-flex" : "none";
+    }
+    window.addEventListener("resize", toggleSecondary);
+    toggleSecondary();
+
+    // Form -> mailto
+    $("#contactForm").addEventListener("submit", (e)=>{
+      e.preventDefault();
+      const nome = $("#nome").value.trim();
+      const empresa = $("#empresa").value.trim() || "(sem empresa)";
+      const email = $("#email").value.trim();
+      const whatsapp = $("#whatsapp").value.trim() || "(não informado)";
+      const mensagem = $("#mensagem").value.trim();
+
+      const subject = `Contato pelo site — ${empresa}`;
+      const body =
+`Nome: ${nome}
+Empresa: ${empresa}
+Email: ${email}
+WhatsApp: ${whatsapp}
+
+Mensagem:
+${mensagem}
+
+---
+Enviado via site (${COMPANY.name})`;
+
+      window.open(buildMailto(subject, body), "_blank");
+      toast("Abrindo seu email com a mensagem pronta…");
+    });
+
+    // ====== CHAT (fetch POST) ======
+    const chatFab = $("#chatFab");
+    const chatOverlay = $("#chatOverlay");
+    const chatClose = $("#chatClose");
+    const chatBody = $("#chatBody");
+    const chatInput = $("#chatInput");
+    const chatSend = $("#chatSend");
+
+    const sessionId = localStorage.getItem("site_session_id")
+      || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()));
+    localStorage.setItem("site_session_id", sessionId);
+
+    function addMsg(text, who){
+      const div = document.createElement("div");
+      div.className = `msg ${who === "me" ? "me" : "bot"}`;
+      div.textContent = text;
+      chatBody.appendChild(div);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    async function postToBot(message){
+      const res = await fetch("https://evolution-n8n.nwtczg.easypanel.host/webhook/chatbo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId, chatInput: message })
+      });
+
+      // se o webhook retornar HTML/erro, isso vai falhar: olhe o console
+      const data = await res.json();
+      return data.reply ?? data[0]?.reply ?? "(sem resposta do servidor)";
+    }
+
+    async function sendMessage(){
+      const text = (chatInput.value || "").trim();
+      if(!text) return;
+
+      addMsg(text, "me");
+      chatInput.value = "";
+      chatInput.focus();
+
+      try{
+        const reply = await postToBot(text);
+        addMsg(reply, "bot");
+      }catch(e){
+        console.error(e);
+        addMsg("Erro ao enviar. Verifique webhook/CORS e se o fluxo responde JSON.", "bot");
+      }
+    }
+
+    async function openChat(){
+      chatOverlay.classList.add("open");
+      chatOverlay.setAttribute("aria-hidden", "false");
+
+      // Mensagem inicial apenas uma vez
+      if (!chatBody.dataset.started) {
+        chatBody.dataset.started = "1";
+        addMsg("Olá! Digite 'menu' para ver as opções.", "bot");
+        // opcional: puxar menu do n8n automaticamente
+        // try { addMsg(await postToBot("menu"), "bot"); } catch(_) {}
+      }
+
+      chatInput.focus();
+    }
+
+    function closeChat(){
+      chatOverlay.classList.remove("open");
+      chatOverlay.setAttribute("aria-hidden", "true");
+    }
+
+    chatFab.addEventListener("click", openChat);
+    chatClose.addEventListener("click", closeChat);
+    chatOverlay.addEventListener("click", (e)=>{ if(e.target === chatOverlay) closeChat(); });
+    window.addEventListener("keydown", (e)=>{ if(e.key === "Escape") closeChat(); });
+
+    chatSend.addEventListener("click", sendMessage);
+    chatInput.addEventListener("keydown", (e)=>{ if(e.key === "Enter") sendMessage(); });
+  </script>
+</body>
+</html>
